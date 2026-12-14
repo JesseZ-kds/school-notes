@@ -195,14 +195,16 @@ describe("in Chromium", () => {
   test("the view lays itself out after a change, without being asked", async () => {
     const page = await openNote(browser, longNote(40));
     await page.waitForFunction(() => window.lp.view()?.report?.pages);
-    // Obsidian re-renders: a new section appears, the layout follows.
+    const before = await page.evaluate(() => window.lp.report().pages.sheets);
+    // Obsidian re-renders: a new section appears, the layout follows. How many sheets it fills depends
+    // on the fonts of the machine, so the test only asks for more sheets than before.
     await page.evaluate(() => {
       const div = document.createElement("div");
       div.className = "el-p";
       div.innerHTML = `<p>${"More text. ".repeat(400)}</p>`;
       document.querySelector(".mod-footer").before(div);
     });
-    await page.waitForFunction(() => window.lp.report().pages.sheets === 4);
+    await page.waitForFunction((sheets) => window.lp.report().pages.sheets > sheets, before);
     await page.close();
   });
 
