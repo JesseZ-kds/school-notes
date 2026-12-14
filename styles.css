@@ -1,0 +1,71 @@
+/* School notes: built from src/ by scripts/build.js. Do not edit. */
+
+/* src/pages/pages.css */
+/* Pages: a lined-paper note in reading view as A4 sheets on a desk.
+   One sheet = header rows + body rows + footer rows; the text flows only through the bodies.
+   With CSS column wrapping each body is one column; without it, the "pages" pass pushes blocks. */
+
+/* Registered as lengths so the browser resolves mm and calc() to px; measure.js reads them. */
+@property --lp-page-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 297mm;
+}
+
+@property --lp-desk-gap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 8mm;
+}
+
+@property --lp-row {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.markdown-preview-view.lined-paper {
+  --lp-page-height: 297mm;
+  --lp-page-width: 210mm;
+  --lp-desk-gap: 8mm;
+  --lp-page-pad-x: 15mm;
+  --lp-paper: var(--background-primary);
+  --lp-desk: var(--background-secondary);
+  --lp-row: calc(var(--lp-page-height) / var(--lp-lines-per-page, 31));
+  --lp-header: calc(var(--lp-row) * var(--lp-header-rows, 3));
+  --lp-footer: calc(var(--lp-row) * var(--lp-footer-rows, 1));
+  --lp-body: calc(var(--lp-page-height) - var(--lp-header) - var(--lp-footer));
+  --lp-pitch: calc(var(--lp-page-height) + var(--lp-desk-gap));
+  background-color: var(--lp-desk);
+}
+
+/* !important only where Obsidian writes inline styles on the sizer (padding, min-height). */
+.markdown-preview-view.lined-paper.markdown-rendered > .markdown-preview-sizer {
+  box-sizing: border-box;
+  width: var(--lp-page-width);
+  max-width: none;
+  margin-inline: auto;
+  padding: var(--lp-header) var(--lp-page-pad-x) var(--lp-footer) !important;
+  min-height: calc(var(--lp-sheets, 1) * var(--lp-pitch) - var(--lp-desk-gap)) !important;
+  background:
+    linear-gradient(to bottom, var(--lp-paper) var(--lp-page-height), transparent var(--lp-page-height))
+    top / 100% var(--lp-pitch) repeat-y;
+}
+
+/* Each block is a box of its own: its margins stay inside it, so moving it moves exactly that much. */
+.markdown-preview-view.lined-paper.markdown-rendered > .markdown-preview-sizer > div {
+  display: flow-root;
+}
+
+.markdown-preview-view.lined-paper.markdown-rendered > .markdown-preview-sizer > div > :first-child {
+  margin-top: 0;
+}
+
+.markdown-preview-view.lined-paper.markdown-rendered > .markdown-preview-sizer.lp-columns {
+  column-count: 1;
+  column-gap: 0;
+  column-height: var(--lp-body);
+  column-wrap: wrap;
+  column-fill: auto;
+  row-gap: calc(var(--lp-footer) + var(--lp-desk-gap) + var(--lp-header));
+}

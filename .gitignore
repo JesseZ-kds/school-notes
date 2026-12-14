@@ -1,0 +1,11 @@
+node_modules/
+.cache/
+dist/
+tests/shots/current/
+tests/shots/diff/
+test-vault/.obsidian/plugins/school-notes-plugin/main.js
+test-vault/.obsidian/plugins/school-notes-plugin/manifest.json
+test-vault/.obsidian/plugins/school-notes-plugin/styles.css
+test-vault/.obsidian/plugins/school-notes-plugin/data.json
+test-vault/.obsidian/workspace*.json
+test-vault/.obsidian/plugins/hot-reload/
